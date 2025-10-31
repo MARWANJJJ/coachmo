@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كوتش الجيم أونلاين - حقق حلمك</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #070707;
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 0;
+            height: 0;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0f05 25%, #0d0d0d 50%, #1a0f05 75%, #0a0a0a 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 10% 30%, rgba(255,140,0,0.15), transparent 25%),
+                radial-gradient(circle at 85% 70%, rgba(255,107,0,0.12), transparent 30%);
+            background-blend-mode: screen;
+            z-index: -1;
+            pointer-events: none;
+            animation: pulseGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 1.2; }
+        }
+        
+        header {
+            background: linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.4));
+            padding: 12px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(6px);
+            border-bottom: 3px solid rgba(255, 140, 0, 0.9);
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #openAuthBtn, #userMenu {
+            background: linear-gradient(90deg, #ff8c00, #ff6b00);
+            border: 0;
+            padding: 6px 12px;
+            border-radius: 18px;
+            color: #fff;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255,107,0,0.2);
+            transition: transform 0.18s ease;
+            font-size: 13px;
+        }
+
+        #openAuthBtn:hover, #userMenu:hover { 
+            transform: translateY(-2px);
+        }
+
+        .brand-text {
+            font-size: 18px;
+            font-weight: 900;
+            color: #ffdca6;
+            letter-spacing: 1px;
+        }
+
+        .logo .tagline { 
+            font-size: 10px; 
+            color: rgba(255,255,255,0.7); 
+        }
+        
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ff6b00, #ffa500, #ff6b00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+            color: #ccc;
+        }
+        
+        .motivation {
+            background: linear-gradient(135deg, #ff6b00 0%, #ff8c00 100%);
+            padding: 40px 20px;
+            margin: 30px 0;
+            box-shadow: 0 8px 30px rgba(255, 107, 0, 0.3);
+        }
+        
+        .motivation-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .motivation h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+        
+        .motivation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .motivation-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+            padding: 25px;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            border: 2px solid rgba(255, 140, 0, 0.3);
+        }
+        
+        .motivation-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            border-color: rgba(255, 140, 0, 0.6);
+        }
+        
+        .motivation-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .motivation-card p {
+            font-size: 14px;
+        }
+        
+        .packages {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+        
+        .packages h2 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #ff6b00;
+        }
+        
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+        
+        .package-card {
+            background: linear-gradient(135deg, rgba(45, 45, 45, 0.9) 0%, rgba(61, 61, 61, 0.9) 100%);
+            padding: 30px;
+            border-radius: 20px;
+            border: 3px solid rgba(255,140,0,0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+        
+        .package-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(255, 107, 0, 0.5);
+            border-color: rgba(255,140,0,0.6);
+        }
+        
+        .package-card.popular {
+            background: linear-gradient(135deg, #ff6b00 0%, #ff8c00 50%, #ffaa00 100%);
+            transform: scale(1.05);
+            box-shadow: 0 15px 50px rgba(255, 107, 0, 0.6);
+            border-color: rgba(255,215,0,0.6);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ffd700;
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 11px;
+        }
+        
+        .package-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .price {
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            margin: 15px 0;
+            color: #ffa500;
+        }
+        
+        .package-card.popular .price {
+            color: #fff;
+        }
+        
+        .features {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .features li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 14px;
+        }
+        
+        .features li:before {
+            content: "✓ ";
+            color: #ff6b00;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+
+        .duration-selector {
+            margin: 15px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.8), rgba(40, 40, 40, 0.8));
+            border-radius: 12px;
+            border: 2px solid rgba(255,140,0,0.5);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .package-card.popular .duration-selector {
+            background: linear-gradient(135deg, rgba(255, 200, 0, 0.2), rgba(255, 160, 0, 0.15));
+            border: 2px solid rgba(255, 215, 0, 0.6);
+            box-shadow: 0 8px 20px rgba(255, 107, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: goldPulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes goldPulse {
+            0%, 100% {
+                box-shadow: 0 8px 20px rgba(255, 107, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 rgba(255, 215, 0, 0);
+                border-color: rgba(255, 215, 0, 0.6);
+            }
+            50% {
+                box-shadow: 0 8px 30px rgba(255, 107, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 20px rgba(255, 215, 0, 0.8);
+                border-color: rgba(255, 255, 0, 0.9);
+            }
+        }
+
+        .duration-selector label {
+            display: block;
+            margin-bottom: 12px;
+            color: #ffa500;
+            font-weight: 800;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .package-card.popular .duration-selector label {
+            color: #fff;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .duration-selector select {
+            width: 100%;
+            padding: 12px 10px;
+            border-radius: 10px;
+            background: #1a1a1a;
+            color: #fff;
+            border: 2px solid #ff8c00;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+        }
+
+        .package-card.popular .duration-selector select {
+            background: linear-gradient(135deg, rgba(255, 200, 0, 0.95), rgba(255, 170, 0, 0.9));
+            color: #8b4513;
+            border: 2px solid rgba(255, 215, 0, 0.8);
+            box-shadow: 0 6px 16px rgba(255, 107, 0, 0.4), inset 0 1px 3px rgba(255, 255, 255, 0.3);
+            font-weight: 800;
+        }
+
+        .package-card.popular .duration-selector select:hover {
+            border-color: rgba(255, 255, 0, 1);
+            box-shadow: 0 8px 25px rgba(255, 107, 0, 0.6), inset 0 1px 3px rgba(255, 255, 255, 0.4);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 1), rgba(255, 180, 0, 0.95));
+            transform: translateY(-2px);
+        }
+
+        .package-card.popular .duration-selector select:focus {
+            outline: none;
+            border-color: rgba(255, 255, 0, 1);
+            box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.4), 0 8px 25px rgba(255, 107, 0, 0.6), inset 0 1px 3px rgba(255, 255, 255, 0.4);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 1), rgba(255, 180, 0, 0.95));
+        }
+
+        .duration-selector select:focus {
+            outline: none;
+            border-color: #ffaa00;
+            box-shadow: 0 0 0 3px rgba(255,140,0,0.25);
+        }
+        
+        .subscribe-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #ff6b00, #ff8c00);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+        
+        .subscribe-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 0, 0.4);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px 10px;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #2d2d2d 0%, #3d3d3d 100%);
+            max-width: 500px;
+            padding: 30px 20px;
+            border-radius: 20px;
+            position: relative;
+            border: 2px solid #ff6b00;
+            width: calc(100% - 20px);
+            box-shadow: 0 10px 40px rgba(255, 107, 0, 0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #ff6b00;
+            transition: transform 0.3s ease;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+        
+        .close-btn:hover {
+            transform: rotate(90deg);
+        }
+        
+        .modal h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #ff6b00;
+            font-size: 24px;
+            padding-right: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #ffa500;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ff6b00;
+            border-radius: 8px;
+            background: #1a1a1a;
+            color: #fff;
+            font-size: 15px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #ffa500;
+            box-shadow: 0 0 0 4px rgba(255, 140, 0, 0.2);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .payment-method {
+            background: linear-gradient(135deg, #ff6b00, #ff8c00);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .payment-method h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .payment-method p {
+            font-size: 16px;
+            margin: 8px 0;
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #25d366, #20ba5a);
+            color: #fff;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(37, 211, 102, 0.3);
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 16px rgba(37, 211, 102, 0.5);
+            border-color: rgba(37, 211, 102, 0.6);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff6b00, #ff8c00);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 0, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+            display: none;
+            font-size: 14px;
+        }
+
+        .error-message {
+            background: linear-gradient(135deg, #f44336, #da190b);
+            color: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+            display: none;
+            font-size: 14px;
+        }
+
+        .package-info {
+            background: rgba(255,107,0,0.2);
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ff6b00;
+            text-align: center;
+        }
+
+        .package-info h3 {
+            color: #ff6b00;
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .package-info p {
+            color: #ffa500;
+            font-size: 16px;
+            margin: 6px 0;
+            display: block;
+            width: 100%;
+        }
+
+        footer {
+            background: #1a1a1a;
+            padding: 30px 20px;
+            text-align: center;
+            margin-top: 50px;
+            border-top: 2px solid #ff6b00;
+        }
+
+        footer p {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .package-card.popular {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <div>
+                    <span class="brand-text">كوتش مصطفى</span>
+                    <span class="tagline">كوتش أونلاين</span>
+                </div>
+            </div>
+            <button id="openAuthBtn" onclick="openAuthModal()">تسجيل / دخول</button>
+            <button id="userMenu" style="display:none;" onclick="handleLogout()">تسجيل خروج</button>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>حول جسمك.. غير حياتك</h1>
+        <p>رحلتك للجسم المثالي تبدأ من هنا 🔥</p>
+    </div>
+
+    <div class="motivation">
+        <div class="motivation-content">
+            <h2>ليه تختارنا؟</h2>
+            <p style="font-size: 18px; margin-bottom: 15px;">إحنا شريكك في النجاح!</p>
+            
+            <div class="motivation-grid">
+                <div class="motivation-card">
+                    <h3>🎯 خطة شخصية</h3>
+                    <p>برنامج مخصص ليك بناء على أهدافك</p>
+                </div>
+                
+                <div class="motivation-card">
+                    <h3>📊 نتائج مضمونة</h3>
+                    <p>نظام علمي مع آلاف العملاء الراضين</p>
+                </div>
+                
+                <div class="motivation-card">
+                    <h3>💬 متابعة يومية</h3>
+                    <p>معاك 24/7 حتى تحقق هدفك</p>
+                </div>
+                
+                <div class="motivation-card">
+                    <h3>🍎 نظام غذائي</h3>
+                    <p>أكلات لذيذة مناسبة لحياتك</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="packages">
+        <h2>اختار الباقة المناسبة 🎁</h2>
+        
+        <div class="packages-grid">
+            <div class="package-card">
+                <h3>الباقة الأساسية</h3>
+                <div class="price" id="price-basic">299 جنيه</div>
+                
+                <div class="duration-selector">
+                    <label>⏱️ اختر المدة</label>
+                    <select id="duration-basic" onchange="updatePrice('basic')">
+                        <option value="1-299">شهر - 299 جنيه</option>
+                        <option value="2-549">شهرين - 549 جنيه</option>
+                        <option value="3-799">3 شهور - 799 جنيه</option>
+                        <option value="6-1499">6 شهور - 1499 جنيه</option>
+                        <option value="12-2699">سنة - 2699 جنيه</option>
+                    </select>
+                </div>
+                
+                <ul class="features">
+                    <li>برنامج تدريبي مخصص</li>
+                    <li>نظام غذائي أساسي</li>
+                    <li>متابعة أسبوعية</li>
+                    <li>مجموعة واتساب</li>
+                </ul>
+                <button class="subscribe-btn" onclick="openModalWithDuration('basic', 'الباقة الأساسية')">اشترك الآن</button>
+            </div>
+
+            <div class="package-card">
+                <h3>باقة المحترف</h3>
+                <div class="price" id="price-pro">799 جنيه</div>
+                
+                <div class="duration-selector">
+                    <label>⏱️ اختر المدة</label>
+                    <select id="duration-pro" onchange="updatePrice('pro')">
+                        <option value="1-349">شهر - 349 جنيه</option>
+                        <option value="2-649">شهرين - 649 جنيه</option>
+                        <option value="3-799" selected>3 شهور - 799 جنيه</option>
+                        <option value="6-1599">6 شهور - 1599 جنيه</option>
+                        <option value="12-2999">سنة - 2999 جنيه</option>
+                    </select>
+                </div>
+                
+                <ul class="features">
+                    <li>برنامج متقدم</li>
+                    <li>نظام غذائي تفصيلي</li>
+                    <li>متابعة كل 3 أيام</li>
+                    <li>فيديوهات توضيحية</li>
+                </ul>
+                <button class="subscribe-btn" onclick="openModalWithDuration('pro', 'باقة المحترف')">اشترك الآن</button>
+            </div>
+
+            <div class="package-card popular">
+                <span class="popular-badge">الأكثر مبيعاً</span>
+                <h3>الباقة الذهبية</h3>
+                <div class="price" id="price-gold">1299 جنيه</div>
+                
+                <div class="duration-selector">
+                    <label>⏱️ اختر المدة</label>
+                    <select id="duration-gold" onchange="updatePrice('gold')">
+                        <option value="1-449">شهر - 449 جنيه</option>
+                        <option value="2-799">شهرين - 799 جنيه</option>
+                        <option value="3-999">3 شهور - 999 جنيه</option>
+                        <option value="6-1299" selected>6 شهور - 1299 جنيه</option>
+                        <option value="12-3499">سنة - 3499 جنيه</option>
+                    </select>
+                </div>
+                
+                <ul class="features">
+                    <li>برنامج VIP شامل</li>
+                    <li>نظام متكامل + بدائل</li>
+                    <li>متابعة يومية</li>
+                    <li>مكالمات فيديو أسبوعية</li>
+                    <li>قياسات دورية</li>
+                </ul>
+                <button class="subscribe-btn" onclick="openModalWithDuration('gold', 'الباقة الذهبية')">اشترك الآن</button>
+            </div>
+
+            <div class="package-card">
+                <h3>التحول الكامل</h3>
+                <div class="price" id="price-complete">1999 جنيه</div>
+                
+                <div class="duration-selector">
+                    <label>⏱️ اختر المدة</label>
+                    <select id="duration-complete" onchange="updatePrice('complete')">
+                        <option value="1-549">شهر - 549 جنيه</option>
+                        <option value="2-999">شهرين - 999 جنيه</option>
+                        <option value="3-1299">3 شهور - 1299 جنيه</option>
+                        <option value="6-1799">6 شهور - 1799 جنيه</option>
+                        <option value="12-1999" selected>سنة - 1999 جنيه</option>
+                    </select>
+                </div>
+                
+                <ul class="features">
+                    <li>برنامج سنوي متجدد</li>
+                    <li>نظام فصلي</li>
+                    <li>متابعة مكثفة</li>
+                    <li>استشارات شهرية</li>
+                </ul>
+                <button class="subscribe-btn" onclick="openModalWithDuration('complete', 'التحول الكامل')">اشترك الآن</button>
+            </div>
+
+            <div class="package-card">
+                <h3>باقة التجربة</h3>
+                <div class="price" id="price-trial">99 جنيه</div>
+                
+                <div class="duration-selector">
+                    <label>⏱️ اختر المدة</label>
+                    <select id="duration-trial" onchange="updatePrice('trial')">
+                        <option value="1-99" selected>شهر - 99 جنيه</option>
+                        <option value="2-179">شهرين - 179 جنيه</option>
+                        <option value="3-249">3 شهور - 249 جنيه</option>
+                        <option value="6-449">6 شهور - 449 جنيه</option>
+                        <option value="12-799">سنة - 799 جنيه</option>
+                    </select>
+                </div>
+                
+                <ul class="features">
+                    <li>برنامج تجريبي</li>
+                    <li>نصائح غذائية عامة</li>
+                    <li>متابعة أولية</li>
+                    <li>تقييم مجاني</li>
+                </ul>
+                <button class="subscribe-btn" onclick="openModalWithDuration('trial', 'باقة التجربة')">اشترك الآن</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="subscriptionModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h2>✨ إتمام الاشتراك</h2>
+            
+            <div class="package-info">
+                <h3 id="selectedPackage"></h3>
+                <p id="selectedDuration"></p>
+                <p id="selectedPrice" style="font-size: 20px; font-weight: bold; color: #ffaa00;"></p>
+            </div>
+            
+            <form id="subscriptionForm" onsubmit="handleSubscription(event)">
+                <div class="form-group">
+                    <label>👤 الاسم الكامل</label>
+                    <input type="text" id="fullName" required placeholder="أدخل اسمك الكامل">
+                </div>
+                
+                <div class="form-group">
+                    <label>📱 رقم الموبايل</label>
+                    <input type="tel" id="phone" required placeholder="01xxxxxxxxx">
+                </div>
+                
+                <div class="form-group">
+                    <label>✉️ البريد الإلكتروني</label>
+                    <input type="email" id="email" required placeholder="example@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label>🏋️ كم يوم تتمرن في الأسبوع؟</label>
+                    <select id="trainingDays" required>
+                        <option value="">-- اختر عدد الأيام --</option>
+                        <option value="2">يومين في الأسبوع</option>
+                        <option value="3">3 أيام في الأسبوع</option>
+                        <option value="4">4 أيام في الأسبوع</option>
+                        <option value="5">5 أيام في الأسبوع</option>
+                        <option value="6">6 أيام في الأسبوع</option>
+                        <option value="7">7 أيام في الأسبوع</option>
+                    </select>
+                </div>
+                
+                <div class="payment-method">
+                    <h3>💳 طريقة الدفع</h3>
+                    <p>فودافون كاش</p>
+                    <p style="font-size: 22px; font-weight: bold;">01270247394</p>
+                    <a href="https://wa.me/201270247394" target="_blank" class="whatsapp-btn">
+                        💬 تواصل على واتساب
+                    </a>
+                </div>
+                
+                <div class="form-group">
+                    <label>📸 صورة عملية التحويل</label>
+                    <input type="file" id="transactionPhoto" accept="image/*" required>
+                    <small style="color: #999; display: block; margin-top: 5px;">أرفق صورة من عملية التحويل (JPG, PNG)</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>🔐 رقم عملية التحويل</label>
+                    <input type="text" id="transactionId" required placeholder="أدخل رقم العملية">
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">تأكيد الاشتراك 🚀</button>
+                <div id="successMessage" class="success-message">✅ تم إرسال طلبك بنجاح!</div>
+                <div id="errorMessage" class="error-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <div id="authModal" class="modal">
+        <div class="modal-content" style="max-width: 450px;">
+            <button class="close-btn" onclick="closeAuthModal()">&times;</button>
+            <h2>🔑 تسجيل الدخول</h2>
+            
+            <div style="display:flex; gap:8px; justify-content:center; margin-bottom:15px;">
+                <button id="authTabLogin" type="button" onclick="showAuthTab('login')" style="padding:8px 14px; border-radius:8px; background:#222; color:#ffb366; border:1px solid rgba(255,140,0,0.3); cursor:pointer; font-size:13px; font-weight:600;">دخول</button>
+                <button id="authTabRegister" type="button" onclick="showAuthTab('register')" style="padding:8px 14px; border-radius:8px; background:#222; color:#ffdca6; border:1px solid rgba(255,140,0,0.1); cursor:pointer; font-size:13px; font-weight:600;">إنشاء</button>
+            </div>
+
+            <div id="authLogin">
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="loginEmail" required placeholder="example@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <input type="password" id="loginPassword" required placeholder="••••••">
+                    </div>
+                    <button type="submit" class="submit-btn" id="loginBtn">دخول</button>
+                    <div id="loginError" class="error-message"></div>
+                </form>
+            </div>
+
+            <div id="authRegister" style="display:none;">
+                <form id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="regName" required placeholder="أدخل اسمك الكامل">
+                    </div>
+                    <div class="form-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="regEmail" required placeholder="example@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور</label>
+                        <input type="password" id="regPassword" required placeholder="••••••">
+                    </div>
+                    <button type="submit" class="submit-btn" id="regBtn">إنشاء حساب</button>
+                    <div id="regError" class="error-message"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p style="font-size: 20px; color: #ff6b00; margin-bottom: 10px;">🚀 جاهز تبدأ رحلتك؟</p>
+        <a href="https://wa.me/201270247394" target="_blank" style="display: inline-block; margin-top: 15px; background: linear-gradient(135deg, #ff8c00, #ff6b00); color: #fff; padding: 15px 30px; border-radius: 50px; font-size: 16px; font-weight: bold; text-decoration: none; box-shadow: 0 5px 20px rgba(255, 140, 0, 0.4); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+            💬 تواصل عبر واتساب الآن
+        </a>
+        <p style="color: #888; margin-top: 25px;">© 2025 كوتش مصطفى | جميع الحقوق محفوظة</p>
+    </footer>
+
+    <script>
+        const API_BASE = 'http://localhost:3000/api'; // غير الرابط حسب سيرفرك
+        
+        let selectedPackageName = '';
+        let selectedPackagePrice = 0;
+        let selectedDurationText = '';
+        let currentToken = localStorage.getItem('authToken');
+        let currentUser = localStorage.getItem('currentUser') ? JSON.parse(localStorage.getItem('currentUser')) : null;
+
+        function updateAuthUI() {
+            if (currentToken && currentUser) {
+                document.getElementById('openAuthBtn').style.display = 'none';
+                document.getElementById('userMenu').style.display = 'block';
+                document.getElementById('userMenu').textContent = `👋 ${currentUser.name || currentUser.email}`;
+            } else {
+                document.getElementById('openAuthBtn').style.display = 'block';
+                document.getElementById('userMenu').style.display = 'none';
+            }
+        }
+
+        function updatePrice(packageType) {
+            const select = document.getElementById('duration-' + packageType);
+            const priceEl = document.getElementById('price-' + packageType);
+            const value = select.value;
+            const price = value.split('-')[1];
+            priceEl.innerHTML = price + ' جنيه';
+        }
+        
+        function openModalWithDuration(packageType, packageName) {
+            const select = document.getElementById('duration-' + packageType);
+            const value = select.value;
+            const [months, price] = value.split('-');
+            
+            selectedPackageName = packageName;
+            selectedPackagePrice = parseInt(price);
+            
+            const durationTexts = {
+                '1': 'شهر واحد',
+                '2': 'شهرين',
+                '3': '3 شهور',
+                '6': '6 شهور',
+                '12': 'سنة كاملة'
+            };
+            
+            selectedDurationText = durationTexts[months] || months + ' شهور';
+            
+            if (!currentToken) {
+                openAuthModal();
+                return;
+            }
+
+            document.getElementById('selectedPackage').textContent = selectedPackageName;
+            document.getElementById('selectedDuration').textContent = `⏱️ ${selectedDurationText}`;
+            document.getElementById('selectedPrice').textContent = `💰 ${selectedPackagePrice} جنيه`;
+            
+            document.getElementById('subscriptionModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('subscriptionForm').reset();
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+        
+        function closeModal() {
+            document.getElementById('subscriptionModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            document.getElementById('subscriptionForm').reset();
+            document.getElementById('successMessage').style.display = 'none';
+        }
+
+        function openAuthModal() {
+            document.getElementById('authModal').classList.add('active');
+            showAuthTab('login');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.remove('active');
+        }
+
+        function showAuthTab(tab) {
+            const login = document.getElementById('authLogin');
+            const reg = document.getElementById('authRegister');
+            const tLogin = document.getElementById('authTabLogin');
+            const tReg = document.getElementById('authTabRegister');
+            
+            if (tab === 'login') {
+                login.style.display = 'block';
+                reg.style.display = 'none';
+                tLogin.style.opacity = '1';
+                tReg.style.opacity = '0.6';
+            } else {
+                login.style.display = 'none';
+                reg.style.display = 'block';
+                tLogin.style.opacity = '0.6';
+                tReg.style.opacity = '1';
+            }
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const errorDiv = document.getElementById('loginError');
+            const btn = document.getElementById('loginBtn');
+
+            btn.disabled = true;
+            btn.textContent = 'جاري...';
+
+            try {
+                const res = await fetch(`${API_BASE}/users/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await res.json();
+
+                if (!data.ok) {
+                    errorDiv.textContent = '❌ ' + (data.message || 'خطأ في تسجيل الدخول');
+                    errorDiv.style.display = 'block';
+                    return;
+                }
+
+                currentToken = data.token;
+                localStorage.setItem('authToken', currentToken);
+                
+                const decoded = JSON.parse(atob(currentToken.split('.')[1]));
+                currentUser = decoded;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+                updateAuthUI();
+                closeAuthModal();
+                
+                // فتح نموذج الاشتراك بعد التسجيل بنجاح
+                if (selectedPackageName) {
+                    document.getElementById('selectedPackage').textContent = selectedPackageName;
+                    document.getElementById('selectedDuration').textContent = `⏱️ ${selectedDurationText}`;
+                    document.getElementById('selectedPrice').textContent = `💰 ${selectedPackagePrice} جنيه`;
+                    
+                    document.getElementById('subscriptionModal').classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                    document.getElementById('subscriptionForm').reset();
+                    document.getElementById('successMessage').style.display = 'none';
+                    document.getElementById('errorMessage').style.display = 'none';
+                }
+                alert('✅ تم تسجيل الدخول بنجاح!');
+            } catch (err) {
+                errorDiv.textContent = '❌ خطأ في الاتصال بالسيرفر';
+                errorDiv.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'دخول';
+            }
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const errorDiv = document.getElementById('regError');
+            const btn = document.getElementById('regBtn');
+
+            btn.disabled = true;
+            btn.textContent = 'جاري...';
+
+            try {
+                const res = await fetch(`${API_BASE}/users/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password, name })
+                });
+
+                const data = await res.json();
+
+                if (!data.ok) {
+                    errorDiv.textContent = '❌ ' + (data.message || 'خطأ في الإنشاء');
+                    errorDiv.style.display = 'block';
+                    return;
+                }
+
+                currentToken = data.token;
+                localStorage.setItem('authToken', currentToken);
+                
+                const decoded = JSON.parse(atob(currentToken.split('.')[1]));
+                currentUser = decoded;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+                updateAuthUI();
+                closeAuthModal();
+                
+                // فتح نموذج الاشتراك بعد الإنشاء بنجاح
+                if (selectedPackageName) {
+                    document.getElementById('selectedPackage').textContent = selectedPackageName;
+                    document.getElementById('selectedDuration').textContent = `⏱️ ${selectedDurationText}`;
+                    document.getElementById('selectedPrice').textContent = `💰 ${selectedPackagePrice} جنيه`;
+                    
+                    document.getElementById('subscriptionModal').classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                    document.getElementById('subscriptionForm').reset();
+                    document.getElementById('successMessage').style.display = 'none';
+                    document.getElementById('errorMessage').style.display = 'none';
+                }
+                alert('✅ تم إنشاء الحساب بنجاح!');
+            } catch (err) {
+                errorDiv.textContent = '❌ خطأ في الاتصال بالسيرفر';
+                errorDiv.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'إنشاء حساب';
+            }
+        }
+
+        async function handleSubscription(e) {
+            e.preventDefault();
+
+            if (!currentToken) {
+                alert('❌ يجب تسجيل الدخول أولاً قبل الاشتراك');
+                closeModal();
+                openAuthModal();
+                return;
+            }
+
+            const fullName = document.getElementById('fullName').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const trainingDays = document.getElementById('trainingDays').value;
+            const transactionId = document.getElementById('transactionId').value;
+            const transactionPhoto = document.getElementById('transactionPhoto').files[0];
+            const errorMsg = document.getElementById('errorMessage');
+            const submitBtn = document.getElementById('submitBtn');
+
+            errorMsg.style.display = 'none';
+
+            if (!fullName || !phone || !email || !trainingDays || !transactionId || !transactionPhoto) {
+                errorMsg.textContent = '❌ يرجى ملء جميع الحقول المطلوبة بما فيها صورة التحويل';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            const validImageTypes = ['image/jpeg', 'image/png', 'image/jpg'];
+            if (!validImageTypes.includes(transactionPhoto.type)) {
+                errorMsg.textContent = '❌ صيغة الصورة غير صحيحة. استخدم JPG أو PNG فقط';
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'جاري الإرسال...';
+
+            try {
+                // إنشاء FormData لإرسال الملفات والبيانات
+                const formData = new FormData();
+                formData.append('email', email);
+                formData.append('fullName', fullName);
+                formData.append('phone', phone);
+                formData.append('trainingDays', trainingDays);
+                formData.append('package', selectedPackageName);
+                formData.append('duration', selectedDurationText);
+                formData.append('price', selectedPackagePrice.toString());
+                formData.append('transactionId', transactionId);
+                formData.append('transactionPhoto', transactionPhoto);
+
+                const res = await fetch(`${API_BASE}/subscriptions`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${currentToken}`
+                    },
+                    body: formData
+                });
+
+                const data = await res.json();
+
+                if (!data.ok) {
+                    errorMsg.textContent = '❌ ' + (data.message || 'خطأ في الإرسال');
+                    errorMsg.style.display = 'block';
+                    return;
+                }
+
+                const message = `📋 طلب اشتراك جديد\n━━━━━━━━━━━━━\n👤 الاسم: ${fullName}\n📱 الموبايل: ${phone}\n✉️ البريد: ${email}\n🏋️ أيام التمرين: ${trainingDays} أيام\n━━━━━━━━━━━━━\n📦 الباقة: ${selectedPackageName}\n⏱️ المدة: ${selectedDurationText}\n💰 السعر: ${selectedPackagePrice} جنيه\n🔐 رقم العملية: ${transactionId}\n✅ تم حفظ البيانات في قاعدة البيانات`;
+                
+                window.open(`https://wa.me/201270247394?text=${encodeURIComponent(message)}`, '_blank');
+
+                document.getElementById('successMessage').style.display = 'block';
+                setTimeout(() => closeModal(), 3000);
+            } catch (err) {
+                console.error('Error:', err);
+                errorMsg.textContent = '❌ خطأ في الاتصال بالسيرفر';
+                errorMsg.style.display = 'block';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'تأكيد الاشتراك 🚀';
+            }
+        }
+
+        function handleLogout() {
+            currentToken = null;
+            currentUser = null;
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('currentUser');
+            updateAuthUI();
+            alert('تم تسجيل الخروج ✅');
+        }
+
+        window.onclick = function(event) {
+            const authModal = document.getElementById('authModal');
+            const subModal = document.getElementById('subscriptionModal');
+            
+            if (event.target === authModal) closeAuthModal();
+            if (event.target === subModal) closeModal();
+        };
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeAuthModal();
+                closeModal();
+            }
+        });
+
+        // تحديث واجهة المستخدم عند التحميل
+        updateAuthUI();
+    </script>
